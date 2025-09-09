@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CHITÃOZINHO E XORORÓ</title>
+
+  <!-- Bootstrap e ícones -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    /* ===== Acessibilidade ===== */
+    .menu-acessibilidade { position: relative; }
+    .opcoes-acessibilidade {
+      position: absolute; right: 0; top: 100%; margin-top: .5rem;
+      background: #fff; border-radius: .75rem; padding: .5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+      display: none; gap: .5rem; z-index: 1000;
+    }
+    .opcoes-acessibilidade.mostrar { display: flex; }
+
+    /* Alto contraste */
+    .alto-contraste, .alto-contraste body {
+      background-color: #000 !important;
+      color: #fff !important;
+    }
+    .alto-contraste a, .alto-contraste .nav-link, .alto-contraste p, .alto-contraste h1, .alto-contraste h2 {
+      color: #fff !important;
+    }
+    .alto-contraste .btn-primary { background:#fff !important; color:#000 !important; border-color:#fff !important; }
+    .alto-contraste .bg-light { background:#111 !important; }
+    .alto-contraste .bg-dark { background:#000 !important; }
+    .alto-contraste .form-control, .alto-contraste .form-label {
+      background:#000 !important; color:#fff !important; border-color:#fff !important;
+    }
+
+    /* Ajuda visual: foco bem visível */
+    :focus-visible { outline: 3px solid #0d6efd; outline-offset: 2px; }
+
+    /* Layout base */
+    .inicio-fundo { border-radius: 1.25rem; }
+    .nav-img { max-height: 56px; width: auto; }
+    .visually-hidden { 
+      position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; 
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="p-3 bg-dark text-white">
+    <nav class="container d-flex justify-content-between align-items-center">
+      <img src="img/logotopo.webp" class="nav-img" alt="Logotipo de Chitãozinho & Xororó" loading="lazy" />
+
+      <ul class="nav mt-3">
+        <li class="nav-item"><a class="nav-link text-white" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#galeria">Galeria</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#contato">Contato</a></li>
+      </ul>
+
+      <!-- Menu de acessibilidade -->
+      <div class="menu-acessibilidade">
+        <button id="botao-acessibilidade"
+                class="btn btn-primary fw-bold"
+                type="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="opcoes-acessibilidade"
+                aria-label="Abrir menu de acessibilidade">
+          <i class="bi bi-universal-access"></i> Acessibilidade
+        </button>
+
+        <div id="opcoes-acessibilidade"
+             class="opcoes-acessibilidade"
+             role="group"
+             aria-label="Opções de acessibilidade">
+          <button id="aumentar-fonte" class="btn btn-outline-primary fw-bold" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+          <button id="diminuir-fonte" class="btn btn-outline-primary fw-bold" type="button" aria-label="Diminuir tamanho da fonte">A-</button>
+          <button id="alterna-contraste" class="btn btn-outline-primary fw-bold" type="button" aria-label="Alternar modo alto contraste">
+            <i class="bi bi-shadows"></i>
+          </button>
+        </div>
+
+        <!-- Região para anunciar ações a leitores de tela -->
+        <div id="live-region" class="visually-hidden" aria-live="polite"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Início -->
+  <section id="inicio" class="inicio-fundo d-flex flex-column flex-md-row justify-content-between align-items-center p-5 bg-primary text-white container mt-4">
+    <div class="esquerda-conteudo">
+      <h1 class="display-5 fst-italic fw-bold">CONHEÇAM A MELHOR DUPLA SERTANEJA</h1>
+      <img src="img/logotopo.webp" class="mb-4" width="445" height="225" alt="Logotipo da dupla Chitãozinho & Xororó" loading="lazy" />
+      <p>
+        Chitãozinho & Xororó são uma dupla brasileira de música sertaneja formada pelos irmãos José Lima Sobrinho (Chitãozinho)
+        e Durval de Lima (Xororó). Ao longo da carreira, venderam mais de 40 milhões de álbuns e conquistaram seis prêmios
+        Grammy Latino. Reconhecidos por abrir espaço para a música sertaneja nas rádios e na TV, influenciaram gerações de artistas.
+      </p>
+      <a href="#galeria" class="btn btn-light btn-lg fw-semibold mt-3">Venham conhecer!</a>
+    </div>
+
+    <div class="mt-4 mt-md-0 ms-md-4">
+      <img src="img/chitaozinho-e-xororo-768x457.webp"
+           alt="Chitãozinho e Xororó se apresentando ao vivo"
+           title="Chitãozinho & Xororó"
+           class="img-fluid rounded-4 shadow" />
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section id="galeria" class="my-5 container">
+    <h2 class="text-center mb-4">Galeria</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+      <div class="col">
+        <img src="img/unicos xt.webp" class="img-fluid rounded-4 shadow w-100 h-100" style="object-fit: cover;" alt="Capa do álbum Únicos XT" loading="lazy" />
+      </div>
+      <div class="col">
+        <img src="img/xororó.png" class="img-fluid rounded-4 shadow w-100 h-100" style="object-fit: cover;" alt="Retrato de Xororó" loading="lazy" />
+      </div>
+      <div class="col">
+        <img src="img/chitaozinho-e-xororo-768x457.webp" class="img-fluid rounded-4 shadow w-100 h-100" style="object-fit: cover;" alt="Chitãozinho e Xororó no palco" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="p-5 bg-light text-dark">
+    <div class="container">
+      <h2 class="text-center mb-4">Entre em Contato</h2>
+      <form action="https://formsubmit.co/00001113775919SP@al.educacao.sp.gov.br" method="POST" class="mx-auto" style="max-width: 600px;">
+        <!-- Proteções -->
+        <input type="hidden" name="_captcha" value="false" />
+        <!-- Troque a URL abaixo por uma página sua de "obrigado" -->
+        <input type="hidden" name="_next" value="https://seusite.com/obrigado.html" />
+
+        <div class="mb-3">
+          <label for="nome" class="form-label fw-semibold">Nome</label>
+          <input type="text" id="nome" name="nome" class="form-control" placeholder="Digite seu nome" required aria-required="true" />
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">E-mail</label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="Digite seu e-mail" required aria-required="true" />
+        </div>
+
+        <div class="mb-3">
+          <label for="mensagem" class="form-label fw-semibold">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" class="form-control" rows="4" placeholder="Digite sua mensagem" required aria-required="true"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary fw-bold">
+          <i class="bi bi-send"></i> Enviar
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-dark text-white text-center p-3">
+    <p class="mb-0">Desenvolvido por Rhilary — Projeto fictício.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const btnToggle = document.getElementById('botao-acessibilidade');
+      const panel = document.getElementById('opcoes-acessibilidade');
+      const btnUp = document.getElementById('aumentar-fonte');
+      const btnDown = document.getElementById('diminuir-fonte');
+      const btnContrast = document.getElementById('alterna-contraste');
+      const live = document.getElementById('live-region');
+
+      // Carrega preferências
+      let size = parseInt(localStorage.getItem('fontPercent') || '100', 10);
+      let contrast = localStorage.getItem('contrastOn') === 'true';
+
+      document.body.style.fontSize = size + '%';
+      if (contrast) document.documentElement.classList.add('alto-contraste');
+
+      // Abre/fecha painel
+      const openPanel = () => {
+        panel.classList.add('mostrar');
+        btnToggle.setAttribute('aria-expanded', 'true');
+        // Foca no primeiro botão do painel
+        setTimeout(() => btnUp.focus(), 0);
+      };
+      const closePanel = () => {
+        panel.classList.remove('mostrar');
+        btnToggle.setAttribute('aria-expanded', 'false');
+        btnToggle.focus();
+      };
+
+      btnToggle.addEventListener('click', (e) => {
+        const isOpen = panel.classList.contains('mostrar');
+        isOpen ? closePanel() : openPanel();
+      });
+
+      // Fecha ao clicar fora
+      document.addEventListener('click', (e) => {
+        if (!panel.contains(e.target) && !btnToggle.contains(e.target)) {
+          if (panel.classList.contains('mostrar')) closePanel();
+        }
+      });
+
+      // Fecha com ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel.classList.contains('mostrar')) {
+          e.preventDefault();
+          closePanel();
+        }
+      });
+
+      // Ajuste de fonte
+      const announce = (msg) => { live.textContent = msg; };
+      const applyFont = () => {
+        document.body.style.fontSize = size + '%';
+        localStorage.setItem('fontPercent', String(size));
+        announce(`Tamanho da fonte: ${size} por cento`);
+      };
+
+      btnUp.addEventListener('click', () => {
+        size = Math.min(size + 10, 200);
+        applyFont();
+      });
+
+      btnDown.addEventListener('click', () => {
+        size = Math.max(size - 10, 60);
+        applyFont();
+      });
+
+      // Alto contraste
+      btnContrast.addEventListener('click', () => {
+        document.documentElement.classList.toggle('alto-contraste');
+        const on = document.documentElement.classList.contains('alto-contraste');
+        localStorage.setItem('contrastOn', String(on));
+        announce(on ? 'Alto contraste ativado' : 'Alto contraste desativado');
+      });
+    })();
+  </script>
+</body>
+</html>

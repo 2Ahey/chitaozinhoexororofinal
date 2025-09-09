@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lemon&display=swap');
+
+:root {
+    --lroxo: #a004e9;
+    --alto-contraste-fundo: #000000;
+    --alto-contraste-texto: #ffffff; /* mais legível que vermelho puro */
+    --alto-contraste-link: #ffff00; /* amarelo em vez de verde escuro */
+}
+
+body {
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #ffffff;
+}
+
+section {
+    padding-bottom: 5rem;
+}
+
+/* links */
+.nav-link {
+    color: #8d0692;
+    font-weight: 600;
+}
+
+/* fundo inicial responsivo */
+.inicio-fundo {
+    background-image: url('img/4965007.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 40px;
+    width: 100%;
+    min-height: 60vh; /* responsivo em vez de altura fixa */
+    padding: 40px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.img-inicio {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+.esquerda-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.botao-inicio {
+    background-color: var(--lroxo);
+    border-radius: 30px;
+    border: none;
+    width: 14em;
+    height: 3em;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.botao-inicio:hover {
+    background-color: #8204b9;
+    transform: scale(1.05);
+}
+
+.display-4 {
+    text-shadow: -5px 5px var(--lroxo);
+}
+
+/* chitãozinhoexororó */
+#chitãozinhoexororó {
+    position: relative;
+    padding-top: 5rem;
+    margin: 3rem 0;
+    background: url('img/chitao.jpg') top right no-repeat,
+                url('img/xororó.png') bottom left no-repeat;
+    background-size: 180px 160px;
+}
+
+#chitãozinhoexororó .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+h2 {
+    font-family: 'Lemon', serif;
+    font-size: 2.5em;
+    font-style: normal;
+    color: var(--lroxo);
+}
+
+/* galeria */
+#galeria {
+    background-color: #FAF4F4;
+}
+
+#galeria img {
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+#galeria img:hover {
+    transform: scale(1.05);
+}
+
+.fundo-galeria {
+    background: url('img/chitao.jpg') bottom right no-repeat;
+    background-size: 180px 160px;
+}
+
+/* contato */
+#contato {
+    background-image: url('img/xororó.png');
+    background-size: cover;
+    padding: 4rem 0;
+}
+
+.formulario {
+    background-color: rgba(255, 255, 255, 0.9); /* leve transparência */
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(122, 12, 113, 0.425);
+    font-weight: bold;
+}
+
+.formulario button {
+    background-color: #0d075f;
+    border: none;
+    font-weight: bold;
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+    transition: background-color 0.3s ease;
+}
+
+.formulario button:hover {
+    background-color: #550b9b;
+}
+
+.form-control {
+    background-color: #F1EDEF;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 0.6rem;
+}
+
+/* acessibilidade */
+.menu-acessibilidade {
+    position: fixed;
+    top: 2rem;
+    right: 20px;
+    z-index: 1000;
+}
+
+.rotacao-botao {
+    transform: rotate(-90deg);
+    transform-origin: right center;
+}
+
+.opcoes-acessibilidade {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.opcoes-acessibilidade.ativa {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.opcoes-acessibilidade button {
+    margin-bottom: 5px;
+}
+
+.apresenta-lista {
+    display: none;
+}
+
+/* responsividade */
+@media (max-width: 768px) {
+    .inicio-fundo {
+        flex-direction: column;
+        text-align: center;
+        border-radius: 20px;
+    }
+
+    .img-inicio {
+        max-width: 90%;
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+}
